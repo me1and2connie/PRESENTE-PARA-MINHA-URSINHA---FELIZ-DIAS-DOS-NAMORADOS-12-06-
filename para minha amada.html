@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>💕 Feliz Dia dos Namorados | 12/06 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+            padding-bottom: 140px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 100, 150, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 100, 150, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* TELA MENU PRINCIPAL */
+        .game-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2a 100%);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.5s ease;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1rem;
+            color: #ff69b4;
+            background: transparent;
+            border: 2px solid #ff69b4;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2100;
+        }
+
+        .back-button:hover {
+            background: #ff69b4;
+            color: #0a0a1a;
+            box-shadow: 0 0 15px #ff69b4;
+        }
+
+        .game-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.8rem;
+            color: #ff69b4;
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493, 0 0 30px #ff69b4;
+            margin-bottom: 60px;
+            text-align: center;
+            letter-spacing: 2px;
+            animation: titleGlow 2s infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493; }
+            50% { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493, 0 0 60px #ff69b4; }
+        }
+
+        .game-menu-item {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1rem;
+            color: #fff;
+            background: transparent;
+            border: 2px solid #ff69b4;
+            padding: 15px 40px;
+            margin: 15px 0;
+            width: 250px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .game-menu-item:hover {
+            background: #ff69b4;
+            color: #0a0a1a;
+            box-shadow: 0 0 20px #ff69b4;
+            transform: scale(1.05);
+        }
+
+        .game-menu-footer {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        /* TELA DE OPÇÕES */
+        .options-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2a 100%);
+            z-index: 2100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .options-screen.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .options-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.3rem;
+            color: #ff69b4;
+            text-shadow: 0 0 10px #ff69b4;
+            margin-bottom: 40px;
+        }
+
+        .options-content {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            color: #ffb6c1;
+            text-align: center;
+            line-height: 2;
+            margin-bottom: 40px;
+        }
+
+        .options-content p {
+            margin: 15px 0;
+        }
+
+        /* ELOGIOS FLUTUANTES */
+        .floating-compliment {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2001;
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-family: 'Dancing Script', cursive;
+            white-space: nowrap;
+            animation: floatCompliment 2.5s ease-out forwards;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @keyframes floatCompliment {
+            0% {
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: translate(var(--tx, 0px), var(--ty, -50px)) scale(1) rotate(var(--rot, 0deg));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx, 100px), var(--ty, -200px)) scale(0.8) rotate(var(--rot, 20deg));
+            }
+        }
+
+        /* PLAYER CENTRALIZADO INFERIOR */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 15px 25px;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.3), 0 0 0 2px #ff69b4;
+            width: 90%;
+            max-width: 500px;
+            font-family: 'Poppins', sans-serif;
+            border: 1px solid #ff69b4;
+        }
+
+        .player-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            font-weight: 600;
+            color: #ff69b4;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .track-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #ffb6c1;
+            text-align: center;
+            margin-bottom: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 10px;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .progress-time {
+            font-size: 0.6rem;
+            color: #ffb6c1;
+            font-family: monospace;
+            min-width: 38px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: #2a1a3a;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid #ff69b4;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ff69b4;
+            border-radius: 4px;
+            width: 0%;
+            position: relative;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 12px;
+        }
+
+        .player-btn {
+            background: #1a0a2a;
+            border: 2px solid #ff69b4;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff69b4;
+        }
+
+        .player-btn:hover {
+            background: #ff69b4;
+            color: #0a0a1a;
+            transform: scale(0.95);
+            box-shadow: 0 0 15px #ff69b4;
+        }
+
+        .player-btn-large {
+            width: 48px;
+            height: 48px;
+            font-size: 1.2rem;
+        }
+
+        .volume-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .volume-icon {
+            font-size: 0.8rem;
+            color: #ffb6c1;
+            cursor: pointer;
+            width: 55px;
+            text-align: center;
+            font-family: monospace;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .volume-slider {
+            width: 80px;
+            height: 4px;
+            -webkit-appearance: none;
+            background: #2a1a3a;
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+            border: 1px solid #ff69b4;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ff69b4;
+            cursor: pointer;
+            border: none;
+        }
+
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-bg i {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 105, 180, 0.3);
+            opacity: 0.4;
+            animation: floatHeart 12s linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .exploding-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 2rem;
+            animation: explodeAnim 1.2s ease-out forwards;
+        }
+
+        @keyframes explodeAnim {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx, 100px), var(--ty, -150px)) scale(0.3) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(5px);
+            border-radius: 32px;
+            padding: 35px 30px 45px;
+            box-shadow: 0 0 40px rgba(255, 105, 180, 0.2), 0 0 0 2px #ff69b4;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            margin-top: 30px;
+        }
+
+        .container.show {
+            opacity: 1;
+        }
+
+        .back-to-menu {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            color: #ff69b4;
+            background: rgba(10, 10, 26, 0.9);
+            border: 2px solid #ff69b4;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 150;
+            border-radius: 8px;
+        }
+
+        .back-to-menu:hover {
+            background: #ff69b4;
+            color: #0a0a1a;
+            box-shadow: 0 0 15px #ff69b4;
+        }
+
+        .caixa-coracao {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(255, 105, 180, 0.15);
+            padding: 8px 24px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+            border: 1px solid #ff69b4;
+        }
+
+        .coracao-pulse {
+            font-size: 2rem;
+            animation: pulse 1.2s infinite ease;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.85; }
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ff69b4;
+            margin: 15px 0 10px;
+            text-shadow: 0 0 10px #ff69b4;
+            letter-spacing: 2px;
+        }
+
+        .data-especial {
+            background: rgba(255, 105, 180, 0.2);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #ffb6c1;
+            margin-bottom: 15px;
+            border: 1px solid #ff69b4;
+            font-family: monospace;
+        }
+
+        .frase-amor {
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 32px;
+            padding: 24px 22px;
+            margin: 25px 0;
+            border-left: 4px solid #ff69b4;
+            text-align: left;
+        }
+
+        .frase-amor p {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #ffb6c1;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .frase-amor .assinatura {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            text-align: right;
+            font-style: normal;
+            color: #ff69b4;
+        }
+
+        .coracao-gigante-container {
+            margin: 20px 0 15px;
+            display: flex;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .coracao-gigante {
+            font-size: 180px;
+            transition: all 0.2s ease;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .coracao-gigante:active {
+            transform: scale(0.92);
+        }
+
+        .coracao-gigante:hover {
+            animation: heartbeat 0.9s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .msg-dia {
+            background: rgba(255, 105, 180, 0.2);
+            border-radius: 40px;
+            padding: 14px 22px;
+            margin: 10px auto 20px;
+            max-width: 90%;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #ff69b4;
+            text-align: center;
+            font-family: 'Press Start 2P', monospace;
+            border: 1px solid #ff69b4;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .msg-dia.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .contador-titulo {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            color: #ff69b4;
+            margin: 20px 0 10px;
+        }
+
+        .timer-principal {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 65px;
+            padding: 20px 15px;
+            margin: 15px 0 10px;
+            border: 1px solid #ff69b4;
+        }
+
+        .blocos-tempo {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .card-tempo {
+            background: rgba(10, 10, 26, 0.8);
+            border-radius: 32px;
+            padding: 12px 20px;
+            min-width: 90px;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+            transition: transform 0.2s;
+            border: 1px solid #ff69b4;
+        }
+
+        .card-tempo:hover {
+            transform: translateY(-5px);
+        }
+
+        .numero-grande {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff69b4;
+            line-height: 1;
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        .legenda-tempo {
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #ffb6c1;
+            margin-top: 8px;
+            font-family: monospace;
+        }
+
+        .botao-surpresa {
+            background: rgba(255, 105, 180, 0.15);
+            border: 2px solid #ff69b4;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-family: 'Press Start 2P', monospace;
+            font-weight: 500;
+            color: #ff69b4;
+            font-size: 0.6rem;
+            cursor: pointer;
+            margin: 25px 0 15px;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .botao-surpresa:hover {
+            background: #ff69b4;
+            color: #0a0a1a;
+            transform: scale(0.97);
+            box-shadow: 0 0 20px #ff69b4;
+        }
+
+        .mensagem-surpresa {
+            background: rgba(255, 105, 180, 0.1);
+            border-radius: 28px;
+            padding: 15px;
+            margin-top: 10px;
+            font-size: 0.7rem;
+            color: #ffb6c1;
+            border-left: 4px solid #ff69b4;
+            transition: all 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .mensagem-surpresa.show {
+            max-height: 250px;
+            opacity: 1;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .interacao-extra {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-emoji {
+            background: rgba(255, 105, 180, 0.15);
+            border: 1px solid #ff69b4;
+            font-size: 1.3rem;
+            padding: 8px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .btn-emoji:active {
+            transform: scale(0.9);
+        }
+
+        .btn-emoji:hover {
+            background: #ff69b4;
+            transform: scale(1.05);
+        }
+
+        .feedback-emoji {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            color: #ff69b4;
+            font-weight: 500;
+        }
+
+        footer {
+            font-size: 0.55rem;
+            color: rgba(255, 105, 180, 0.5);
+            margin-top: 28px;
+            font-family: monospace;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding-bottom: 160px;
+            }
+            .container {
+                padding: 25px 18px;
+            }
+            .numero-grande {
+                font-size: 1.5rem;
+            }
+            .card-tempo {
+                min-width: 65px;
+                padding: 8px 12px;
+            }
+            .coracao-gigante {
+                font-size: 130px;
+            }
+            .music-player {
+                width: 95%;
+                padding: 12px 18px;
+            }
+            .game-title {
+                font-size: 1rem;
+            }
+            .game-menu-item {
+                font-size: 0.7rem;
+                width: 200px;
+                padding: 12px 25px;
+            }
+            h1 {
+                font-size: 0.8rem;
+            }
+            .floating-compliment {
+                font-size: 0.9rem;
+            }
+            .back-button, .back-to-menu {
+                font-size: 0.5rem;
+                padding: 6px 12px;
+                top: 15px;
+                left: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="heart-bg" id="heartContainer"></div>
+
+<!-- TELA MENU PRINCIPAL -->
+<div class="game-menu" id="gameMenu">
+    <div class="game-title">💝 FELIZ DIA DOS NAMORADOS 💝</div>
+    <div class="game-menu-item" id="startBtn">▶ COMEÇAR</div>
+    <div class="game-menu-item" id="optionsBtn">⚙ OPÇÕES</div>
+    <div class="game-menu-footer">❤️ 12 de Junho - Dia dos Namorados ❤️</div>
+</div>
+
+<!-- TELA DE OPÇÕES -->
+<div class="options-screen" id="optionsScreen">
+    <div class="back-button" id="backFromOptions">← VOLTAR</div>
+    <div class="options-title">💝 OPÇÕES 💝</div>
+    <div class="options-content">
+        <p>🎵 VOLUME: ajustável no player</p>
+        <p>❤️ CORAÇÃO: explode emojis ao clicar</p>
+        <p>🎉 BOTÃO SURPRESA: clique e descubra</p>
+        <p>📅 CONTADOR: desde o nosso primeiro dia</p>
+        <p>💕 FEITO COM AMOR PRA VOCÊ, URSINHA!</p>
+        <p>🌹 FELIZ DIA DOS NAMORADOS! 🌹</p>
+    </div>
+    <div class="game-menu-footer">❤️ pressione ← para voltar ❤️</div>
+</div>
+
+<!-- BOTÃO VOLTAR NO CONTAINER PRINCIPAL -->
+<div class="back-to-menu" id="backToMenu" style="display: none;">← VOLTAR</div>
+
+<!-- PLAYER CENTRALIZADO INFERIOR -->
+<div class="music-player">
+    <div class="player-title">🎵 SOUNDTRACK</div>
+    <div class="track-name" id="trackName">🎵 Brisa de verão - Chrono Rapper</div>
+    
+    <div class="progress-container">
+        <span class="progress-time" id="currentTime">0:00</span>
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-time" id="duration">0:00</span>
+    </div>
+    
+    <div class="player-controls">
+        <button class="player-btn" id="prevBtn" title="Anterior">⏮</button>
+        <button class="player-btn player-btn-large" id="playPauseBtn" title="Play">▶</button>
+        <button class="player-btn" id="nextBtn" title="Próxima">⏭</button>
+    </div>
+    
+    <div class="volume-container">
+        <span class="volume-icon" id="volumeIcon">▏▏▏▏▏</span>
+        <input type="range" id="volumeControl" class="volume-slider" min="0" max="100" value="70">
+    </div>
+</div>
+
+<div class="container" id="mainContainer">
+    <div class="caixa-coracao">
+        <span class="coracao-pulse">❤️</span>
+        <span style="font-weight: 500; color:#ffb6c1;">pra sempre</span>
+        <span class="coracao-pulse">❤️</span>
+    </div>
+
+    <h1>💝 FELIZ DIA DOS NAMORADOS, MEU AMOR! 💝</h1>
+    
+    <div class="data-especial">
+        📅 Desde 22 de Abril de 2024 — 19:50 📅
+    </div>
+
+    <div class="frase-amor">
+        <p>✨ “Se eu pudesse escolher um lugar seguro, seria ao seu lado. Quanto mais tempo eu passo com você, mais sei que é onde eu pertenço. Você é a melhor escolha da minha vida. Te amo hoje, amanhã e sempre!” ✨</p>
+        <div class="assinatura">— seu amor, eternamente</div>
+    </div>
+
+    <div class="coracao-gigante-container" id="coracaoContainer">
+        <div class="coracao-gigante" id="coracaoGigante">❤️</div>
+    </div>
+    
+    <div id="msgDia" class="msg-dia">
+        🎉 FELIZ DIA DOS NAMORADOS, MEU AMOR! 🎉<br>
+        💕 TE AMO MUITO, URSINHA! 💕
+    </div>
+
+    <div class="contador-titulo">
+        ⏳ NOSSO AMOR COMEÇOU HÁ...
+    </div>
+
+    <div class="timer-principal">
+        <div class="blocos-tempo">
+            <div class="card-tempo">
+                <div class="numero-grande" id="dias">0</div>
+                <div class="legenda-tempo">DIAS</div>
+            </div>
+            <div class="card-tempo">
+                <div class="numero-grande" id="horas">0</div>
+                <div class="legenda-tempo">HORAS</div>
+            </div>
+            <div class="card-tempo">
+                <div class="numero-grande" id="minutos">0</div>
+                <div class="legenda-tempo">MINUTOS</div>
+            </div>
+            <div class="card-tempo">
+                <div class="numero-grande" id="segundos">0</div>
+                <div class="legenda-tempo">SEGUNDOS</div>
+            </div>
+        </div>
+    </div>
+
+    <button class="botao-surpresa" id="btnSurpresa">
+        💝 CLIQUE AQUI 💝
+    </button>
+    <div id="mensagemSurpresa" class="mensagem-surpresa">
+        🌹 Feliz Dia dos Namorados, minha vida! Você é o melhor presente que Deus me deu. Cada dia ao seu lado é uma nova razão para sorrir. Te amo infinitamente! 💕
+    </div>
+
+    <div class="interacao-extra">
+        <button class="btn-emoji" data-emoji="🥰">🥰</button>
+        <button class="btn-emoji" data-emoji="😘">😘</button>
+        <button class="btn-emoji" data-emoji="💖">💖</button>
+        <button class="btn-emoji" data-emoji="✨">✨</button>
+    </div>
+    <div id="feedbackReacao" class="feedback-emoji"></div>
+
+    <footer>
+        💕 12 de Junho - Dia dos Namorados 💕<br>
+        contando cada batida do coração ao seu lado — o amor é infinito 💕
+    </footer>
+</div>
+
+<script>
+    // ========== LISTA DE ELOGIOS ==========
+    const compliments = [
+        "🌸 Linda demais!", "💖 Te amo mais que tudo!", "✨ Você ilumina meus dias!",
+        "🥰 Melhor namorada do mundo!", "💕 Seu sorriso é meu vício!", "👸 Minha princesa linda!",
+        "⭐ Você é especial demais!", "🌹 Mais linda que uma flor!", "😍 Apaixonado todo dia!",
+        "💎 Você é um tesouro!", "🎀 Perfeita em todos os sentidos!", "🌟 Minha estrela favorita!",
+        "💋 A mulher dos meus sonhos!", "🏆 Você é a minha GRANDE conquista!", "💞 Meu coração é todo seu!",
+        "🌈 Você coloriu minha vida!", "🍯 Mais doce que mel!", "💪 Minha parceira pra tudo!",
+        "🎁 Melhor presente da minha vida!", "🔒 Meu amor é só seu!", "💓 Bate forte por você!",
+        "🌻 Meu girassol preferido!", "🍀 Você é minha sorte!", "💎 Uma joia rara!", "🌙 Minha lua, meu chão, meu tudo!",
+        "💝 Feliz Dia dos Namorados!", "🌹 Você é meu mundo!", "💕 Te amo pra sempre!"
+    ];
+
+    // ========== PLAYLIST ==========
+    const playlist = [
+        { title: "🎵 Brisa de verão - Chrono Rapper", url: "https://files.catbox.moe/tbf83r.mp3" },
+        { title: "🎵 NUVENS - Takab Ft ANNY", url: "https://files.catbox.moe/rkt97j.mp3" },
+        { title: "🎵 MARÉ - Takab Ft Anny", url: "https://files.catbox.moe/z82n28.mp3" }
+    ];
+
+    // ========== FUNÇÃO DO ÍCONE DE VOLUME COM PAUZINHOS ==========
+    function getVolumeIcon(volume) {
+        if (volume === 0) return "🔇";
+        if (volume <= 0.1) return "▏";
+        if (volume <= 0.3) return "▏▏";
+        if (volume <= 0.6) return "▏▏▏";
+        if (volume <= 0.85) return "▏▏▏▏";
+        return "▏▏▏▏▏";
+    }
+
+    // ========== FUNÇÃO PARA ESPALHAR ELOGIOS ==========
+    function espalharElogios(centerX, centerY) {
+        for (let i = 0; i < 35; i++) {
+            const elogio = document.createElement('div');
+            elogio.className = 'floating-compliment';
+            elogio.textContent = compliments[Math.floor(Math.random() * compliments.length)];
+            elogio.style.left = centerX + 'px';
+            elogio.style.top = centerY + 'px';
+            
+            const angulo = Math.random() * Math.PI * 2;
+            const distanciaX = (Math.cos(angulo) * (150 + Math.random() * 150)) - 75;
+            const distanciaY = (Math.sin(angulo) * (150 + Math.random() * 150)) - 200;
+            const rotacao = (Math.random() - 0.5) * 60;
+            
+            const cores = ['#ff69b4', '#ff1493', '#ffb6c1', '#ff85c1', '#ff69b4', '#ff99cc'];
+            elogio.style.color = cores[Math.floor(Math.random() * cores.length)];
+            elogio.style.fontSize = (16 + Math.random() * 14) + 'px';
+            
+            elogio.style.setProperty('--tx', distanciaX + 'px');
+            elogio.style.setProperty('--ty', distanciaY + 'px');
+            elogio.style.setProperty('--rot', rotacao + 'deg');
+            elogio.style.animationDelay = (Math.random() * 0.15) + 's';
+            
+            document.body.appendChild(elogio);
+            setTimeout(() => elogio.remove(), 2600);
+        }
+    }
+
+    // ========== FUNÇÃO PARA EXPLODIR EMOJIS ==========
+    const emojisExplosao = ['🥰', '💕', '💋', '😘', '😍', '❤️', '💖', '💞', '💗', '💓', '🌸', '🌹', '✨', '⭐', '💝', '🌹'];
+    
+    function explodirEmojis(x, y) {
+        for (let i = 0; i < 24; i++) {
+            const emoji = document.createElement('div');
+            emoji.className = 'exploding-emoji';
+            emoji.textContent = emojisExplosao[Math.floor(Math.random() * emojisExplosao.length)];
+            emoji.style.left = (x - 20) + 'px';
+            emoji.style.top = (y - 20) + 'px';
+            const angulo = Math.random() * Math.PI * 2;
+            const distancia = 80 + Math.random() * 150;
+            const tx = Math.cos(angulo) * distancia;
+            const ty = Math.sin(angulo) * distancia - 60;
+            emoji.style.fontSize = (24 + Math.random() * 28) + 'px';
+            emoji.style.setProperty('--tx', tx + 'px');
+            emoji.style.setProperty('--ty', ty + 'px');
+            emoji.style.animationDelay = (Math.random() * 0.1) + 's';
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 1200);
+        }
+    }
+
+    // ========== PLAYER ==========
+    let currentTrack = 0;
+    let audio = new Audio();
+    let isPlaying = false;
+    
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const trackNameEl = document.getElementById('trackName');
+    const volumeControl = document.getElementById('volumeControl');
+    const volumeIcon = document.getElementById('volumeIcon');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return "0:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' + secs : secs}`;
+    }
+    
+    function updateProgress() {
+        if (audio.duration && !isNaN(audio.duration)) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progressFill.style.width = percent + '%';
+            currentTimeEl.innerText = formatTime(audio.currentTime);
+        }
+    }
+    
+    function loadTrack(index) {
+        if (index >= playlist.length) index = 0;
+        if (index < 0) index = playlist.length - 1;
+        currentTrack = index;
+        const track = playlist[currentTrack];
+        trackNameEl.innerText = track.title;
+        audio.src = track.url;
+        audio.load();
+        
+        progressFill.style.width = '0%';
+        currentTimeEl.innerText = "0:00";
+        durationEl.innerText = "0:00";
+        
+        audio.addEventListener('loadedmetadata', () => {
+            durationEl.innerText = formatTime(audio.duration);
+        }, { once: true });
+        
+        if (isPlaying) {
+            audio.play().catch(e => {
+                isPlaying = false;
+                playPauseBtn.innerText = '▶';
+            });
+        }
+    }
+    
+    function playPause() {
+        if (isPlaying) {
+            audio.pause();
+            playPauseBtn.innerText = '▶';
+            isPlaying = false;
+        } else {
+            if (!audio.src) {
+                loadTrack(currentTrack);
+            }
+            audio.play().catch(e => {
+                alert("Clique novamente para tocar a música! 💕");
+            });
+            playPauseBtn.innerText = '⏸';
+            isPlaying = true;
+        }
+    }
+    
+    function nextTrack() {
+        currentTrack++;
+        if (currentTrack >= playlist.length) currentTrack = 0;
+        loadTrack(currentTrack);
+        if (isPlaying) audio.play();
+    }
+    
+    function prevTrack() {
+        currentTrack--;
+        if (currentTrack < 0) currentTrack = playlist.length - 1;
+        loadTrack(currentTrack);
+        if (isPlaying) audio.play();
+    }
+    
+    audio.addEventListener('timeupdate', updateProgress);
+    audio.addEventListener('ended', () => nextTrack());
+    
+    progressBar.addEventListener('click', (e) => {
+        if (audio.duration && !isNaN(audio.duration)) {
+            const rect = progressBar.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            audio.currentTime = percent * audio.duration;
+        }
+    });
+    
+    // Controle de volume
+    audio.volume = 0.7;
+    volumeControl.value = 70;
+    volumeIcon.innerText = getVolumeIcon(0.7);
+    
+    volumeControl.addEventListener('input', (e) => {
+        const value = e.target.value / 100;
+        audio.volume = value;
+        volumeIcon.innerText = getVolumeIcon(value);
+    });
+    
+    volumeIcon.addEventListener('click', () => {
+        if (audio.volume > 0) {
+            audio.lastVolume = audio.volume;
+            audio.volume = 0;
+            volumeControl.value = 0;
+            volumeIcon.innerText = getVolumeIcon(0);
+        } else {
+            const newVolume = audio.lastVolume || 0.7;
+            audio.volume = newVolume;
+            volumeControl.value = newVolume * 100;
+            volumeIcon.innerText = getVolumeIcon(newVolume);
+        }
+    });
+    
+    playPauseBtn.addEventListener('click', playPause);
+    nextBtn.addEventListener('click', nextTrack);
+    prevBtn.addEventListener('click', prevTrack);
+    
+    // ========== TELAS E NAVEGAÇÃO ==========
+    const gameMenu = document.getElementById('gameMenu');
+    const optionsScreen = document.getElementById('optionsScreen');
+    const startBtn = document.getElementById('startBtn');
+    const optionsBtn = document.getElementById('optionsBtn');
+    const backFromOptions = document.getElementById('backFromOptions');
+    const backToMenu = document.getElementById('backToMenu');
+    const mainContainer = document.getElementById('mainContainer');
+    
+    // Abrir tela de opções
+    optionsBtn.addEventListener('click', () => {
+        gameMenu.style.opacity = '0';
+        setTimeout(() => {
+            gameMenu.style.display = 'none';
+            optionsScreen.classList.add('active');
+        }, 300);
+    });
+    
+    // Voltar das opções para o menu principal
+    backFromOptions.addEventListener('click', () => {
+        optionsScreen.classList.remove('active');
+        gameMenu.style.display = 'flex';
+        setTimeout(() => {
+            gameMenu.style.opacity = '1';
+        }, 50);
+    });
+    
+    // Voltar do container principal para o menu
+    backToMenu.addEventListener('click', () => {
+        if (isPlaying) {
+            audio.pause();
+            playPauseBtn.innerText = '▶';
+            isPlaying = false;
+        }
+        
+        mainContainer.classList.remove('show');
+        backToMenu.style.display = 'none';
+        
+        gameMenu.style.display = 'flex';
+        setTimeout(() => {
+            gameMenu.style.opacity = '1';
+        }, 50);
+    });
+    
+    // Função para começar
+    function comecarJogo() {
+        const rect = gameMenu.getBoundingClientRect();
+        const centroX = rect.left + rect.width / 2;
+        const centroY = rect.top + rect.height / 2;
+        
+        espalharElogios(centroX, centroY);
+        
+        gameMenu.style.opacity = '0';
+        setTimeout(() => {
+            gameMenu.style.display = 'none';
+            mainContainer.classList.add('show');
+            backToMenu.style.display = 'block';
+            loadTrack(0);
+            setTimeout(() => playPause(), 300);
+        }, 800);
+    }
+    
+    startBtn.addEventListener('click', comecarJogo);
+    
+    // ========== CORAÇÃO GIGANTE ==========
+    const coracaoGigante = document.getElementById('coracaoGigante');
+    const msgDia = document.getElementById('msgDia');
+    let timeoutMsg = null;
+    
+    function coracaoGiganteClick(event) {
+        const rect = coracaoGigante.getBoundingClientRect();
+        const centroX = rect.left + rect.width / 2;
+        const centroY = rect.top + rect.height / 2;
+        explodirEmojis(centroX, centroY);
+        
+        msgDia.classList.remove('show');
+        void msgDia.offsetWidth;
+        msgDia.classList.add('show');
+        
+        coracaoGigante.style.transform = 'scale(0.9)';
+        setTimeout(() => coracaoGigante.style.transform = '', 150);
+        
+        if (timeoutMsg) clearTimeout(timeoutMsg);
+        timeoutMsg = setTimeout(() => msgDia.classList.remove('show'), 4000);
+    }
+    
+    coracaoGigante.addEventListener('click', coracaoGiganteClick);
+    coracaoGigante.addEventListener('touchstart', coracaoGiganteClick);
+    
+    // ========== CORAÇÕES FLUTUANTES ==========
+    function criarCoracoes() {
+        const heartContainer = document.getElementById('heartContainer');
+        const emojis = ['❤️', '💖', '💕', '💗', '💓', '🌸', '🌹', '💝'];
+        for(let i = 0; i < 30; i++) {
+            const heart = document.createElement('i');
+            heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.fontSize = (Math.random() * 24 + 14) + 'px';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = 9 + Math.random() * 12 + 's';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            heart.style.opacity = 0.2 + Math.random() * 0.3;
+            heartContainer.appendChild(heart);
+        }
+    }
+    
+    // ========== BOTÃO SURPRESA ==========
+    function initInteratividade() {
+        const btnSurpresa = document.getElementById('btnSurpresa');
+        const msgSurpresa = document.getElementById('mensagemSurpresa');
+        btnSurpresa.addEventListener('click', () => {
+            msgSurpresa.classList.toggle('show');
+            btnSurpresa.style.transform = 'scale(0.96)';
+            setTimeout(() => btnSurpresa.style.transform = '', 150);
+        });
+        
+        const botoesEmoji = document.querySelectorAll('.btn-emoji');
+        const feedbackDiv = document.getElementById('feedbackReacao');
+        const respostas = [
+            "🥰 Você aquece meu coração, ursinha!",
+            "😘 Beijos sem fim pra você! Feliz Dia dos Namorados!",
+            "💖 Meu amor por você só cresce!",
+            "✨ Você é a magia da minha vida!"
+        ];
+        botoesEmoji.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const emojiEscolhido = btn.getAttribute('data-emoji');
+                let frase = "";
+                if(emojiEscolhido === '🥰') frase = respostas[0];
+                else if(emojiEscolhido === '😘') frase = respostas[1];
+                else if(emojiEscolhido === '💖') frase = respostas[2];
+                else frase = respostas[3];
+                feedbackDiv.innerHTML = `${emojiEscolhido} ${frase} ${emojiEscolhido}`;
+                setTimeout(() => { if(feedbackDiv.innerHTML.includes(frase)) setTimeout(() => feedbackDiv.innerHTML = "", 2500); }, 2500);
+                btn.style.backgroundColor = "#ff69b4";
+                btn.style.color = "#0a0a1a";
+                setTimeout(() => {
+                    btn.style.backgroundColor = "";
+                    btn.style.color = "";
+                }, 200);
+            });
+        });
+    }
+    
+    // ========== CONTADOR DE TEMPO ==========
+    const DATA_INICIO = new Date(2024, 3, 22, 19, 50, 0);
+    
+    function atualizarContador() {
+        const agora = new Date();
+        let diffSegundos = Math.floor((agora - DATA_INICIO) / 1000);
+        if (diffSegundos < 0) diffSegundos = 0;
+        
+        const dias = Math.floor(diffSegundos / (3600 * 24));
+        const horas = Math.floor((diffSegundos % (3600 * 24)) / 3600);
+        const minutos = Math.floor((diffSegundos % 3600) / 60);
+        const segundos = diffSegundos % 60;
+        
+        document.getElementById('dias').innerText = dias;
+        document.getElementById('horas').innerText = horas < 10 ? '0' + horas : horas;
+        document.getElementById('minutos').innerText = minutos < 10 ? '0' + minutos : minutos;
+        document.getElementById('segundos').innerText = segundos < 10 ? '0' + segundos : segundos;
+    }
+    
+    atualizarContador();
+    setInterval(atualizarContador, 1000);
+    
+    // ========== INICIALIZAR ==========
+    criarCoracoes();
+    initInteratividade();
+    loadTrack(0);
+</script>
+</body>
+</html>
